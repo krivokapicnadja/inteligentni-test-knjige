@@ -9,6 +9,17 @@ BASE_URL = os.getenv("BASE_URL", "https://books.toscrape.com/")
 LIMIT = int(os.getenv("LIMIT", "10"))
 
 
+def rating_to_number(rating: str) -> int:
+    ratings = {
+        "One": 1,
+        "Two": 2,
+        "Three": 3,
+        "Four": 4,
+        "Five": 5,
+    }
+    return ratings.get(rating, 0)
+
+
 def main() -> None:
     response = requests.get(BASE_URL, timeout=20)
     response.raise_for_status()
@@ -23,6 +34,7 @@ def main() -> None:
                 "title": title,
                 "price": price,
                 "rating": rating,
+                "rating_number": rating_to_number(rating),
             }
         )
     df = pd.DataFrame(products)
@@ -32,3 +44,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+# pojavi se
